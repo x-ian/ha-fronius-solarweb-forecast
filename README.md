@@ -6,6 +6,8 @@
 
 A Home Assistant custom integration that pulls PV energy forecasts from the **Fronius SolarWeb** cloud API and exposes them as sensors and Energy Dashboard data.
 
+Note: It requires access to the Web API, which is typically only available for commercial customers. https://www.fronius.com/de/solarenergie/solarloesungen/energiemanagement/solarweb-query-api
+
 ## What does it do?
 
 Fronius SolarWeb provides a REST API that returns 15-minute interval energy forecasts for your registered PV system. This integration:
