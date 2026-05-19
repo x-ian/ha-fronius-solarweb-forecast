@@ -4,12 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from homeassistant.components.sensor import (
-    SensorDeviceClass,
-    SensorEntity,
-    SensorEntityDescription,
-    SensorStateClass,
-)
+from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfEnergy, UnitOfPower
 from homeassistant.core import HomeAssistant
@@ -137,15 +132,10 @@ async def async_setup_entry(
     """Set up the sensor platform."""
     coordinator: SolarWebForecastCoordinator = hass.data[DOMAIN][entry.entry_id]
     pv_id: str = entry.data[CONF_PV_ID]
-    async_add_entities(
-        SolarWebForecastSensor(coordinator, description, pv_id)
-        for description in SENSOR_DESCRIPTIONS
-    )
+    async_add_entities(SolarWebForecastSensor(coordinator, description, pv_id) for description in SENSOR_DESCRIPTIONS)
 
 
-class SolarWebForecastSensor(
-    CoordinatorEntity[SolarWebForecastCoordinator], SensorEntity
-):
+class SolarWebForecastSensor(CoordinatorEntity[SolarWebForecastCoordinator], SensorEntity):
     """A forecast sensor sourced from the Fronius SolarWeb API."""
 
     entity_description: SolarWebForecastSensorDescription

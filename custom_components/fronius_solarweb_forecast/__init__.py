@@ -14,8 +14,10 @@ from .const import (
     CONF_ACCESS_KEY_VALUE,
     CONF_MAIL,
     CONF_PASSWORD,
+    CONF_PAUSE_AT_NIGHT,
     CONF_PV_ID,
     CONF_UPDATE_INTERVAL,
+    DEFAULT_PAUSE_AT_NIGHT,
     DEFAULT_UPDATE_INTERVAL,
     DOMAIN,
 )
@@ -40,8 +42,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
 
     update_interval = entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
+    pause_at_night = entry.options.get(CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT)
     coordinator = SolarWebForecastCoordinator(
-        hass, api_client, "Fronius SolarWeb Forecast", update_interval
+        hass,
+        api_client,
+        "Fronius SolarWeb Forecast",
+        update_interval,
+        pause_at_night,
     )
     await coordinator.async_config_entry_first_refresh()
 

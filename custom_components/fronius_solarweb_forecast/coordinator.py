@@ -3,30 +3,18 @@
 from datetime import UTC, datetime, timedelta
 import logging
 
-from homeassistant.components.recorder.models import (
-    StatisticData,
-    StatisticMeanType,
-    StatisticMetaData,
-)
-from homeassistant.components.recorder.statistics import (
-    async_add_external_statistics,
-    get_last_statistics,
-)
+from homeassistant.components.recorder.models import StatisticData, StatisticMeanType, StatisticMetaData
+from homeassistant.components.recorder.statistics import async_add_external_statistics, get_last_statistics
 from homeassistant.const import UnitOfEnergy
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.recorder import get_instance
+from homeassistant.helpers.sun import is_up
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .api import (
-    ForecastData,
-    ForecastPoint,
-    SolarWebApiError,
-    SolarWebAuthError,
-    SolarWebForecastApiClient,
-)
-from .const import DEFAULT_UPDATE_INTERVAL, DOMAIN
+from .api import ForecastData, ForecastPoint, SolarWebApiError, SolarWebAuthError, SolarWebForecastApiClient
+from .const import DEFAULT_PAUSE_AT_NIGHT, DEFAULT_UPDATE_INTERVAL, DOMAIN
 
 _LOGGER = logging.getLogger(__package__)
 
@@ -43,6 +31,7 @@ class SolarWebForecastCoordinator(DataUpdateCoordinator[ForecastData]):
         api_client: SolarWebForecastApiClient,
         device_name: str,
         update_interval_minutes: int = DEFAULT_UPDATE_INTERVAL,
+        pause_at_night: bool = DEFAULT_PAUSE_AT_NIGHT,
     ) -> None:
         """Initialize the coordinator."""
         super().__init__(
@@ -53,9 +42,14 @@ class SolarWebForecastCoordinator(DataUpdateCoordinator[ForecastData]):
         )
         self.api = api_client
         self._device_name = device_name
+        self._pause_at_night = pause_at_night
 
     async def _async_update_data(self) -> ForecastData:
         """Fetch all forecast data from the SolarWeb API."""
+        if self._pause_at_night and self.data is not None and not is_up(self.hass):
+            _LOGGER.debug("Sun below horizon — skipping SolarWeb forecast poll")
+            return self.data
+
         try:
             data = await self.api.async_get_forecast()
         except SolarWebAuthError as err:

@@ -10,7 +10,8 @@
           "solarweb_pv_id": "PV System ID",
           "access_key_id": "Access Key ID",
           "access_key_value": "Access Key Value",
-          "update_interval_minutes": "Poll interval (minutes)"
+          "update_interval_minutes": "Poll interval (minutes)",
+          "pause_at_night": "Pause polling between sunset and sunrise"
         },
         "data_description": {
           "mail": "Your Fronius SolarWeb account email",
@@ -18,7 +19,8 @@
           "solarweb_pv_id": "The PV system ID from the SolarWeb portal URL",
           "access_key_id": "API access key ID from the SolarWeb developer portal",
           "access_key_value": "API access key value from the SolarWeb developer portal",
-          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60, range 5–1440. Changeable later via Configure."
+          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60, range 5–1440. Changeable later via Configure.",
+          "pause_at_night": "Skip polling SolarWeb while the sun is below the horizon to reduce unnecessary API calls."
         }
       },
       "reconfigure": {
@@ -30,7 +32,8 @@
           "solarweb_pv_id": "PV System ID",
           "access_key_id": "Access Key ID",
           "access_key_value": "Access Key Value",
-          "update_interval_minutes": "Poll interval (minutes)"
+          "update_interval_minutes": "Poll interval (minutes)",
+          "pause_at_night": "Pause polling between sunset and sunrise"
         },
         "data_description": {
           "mail": "Your Fronius SolarWeb account email",
@@ -38,7 +41,8 @@
           "solarweb_pv_id": "The PV system ID — must match the existing entry",
           "access_key_id": "API access key ID from the SolarWeb developer portal",
           "access_key_value": "API access key value from the SolarWeb developer portal",
-          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60, range 5–1440."
+          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60, range 5–1440.",
+          "pause_at_night": "Skip polling SolarWeb while the sun is below the horizon to reduce unnecessary API calls."
         }
       }
     },
@@ -58,10 +62,12 @@
       "init": {
         "title": "Fronius SolarWeb Forecast options",
         "data": {
-          "update_interval_minutes": "Poll interval (minutes)"
+          "update_interval_minutes": "Poll interval (minutes)",
+          "pause_at_night": "Pause polling between sunset and sunrise"
         },
         "data_description": {
-          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60 minutes; minimum 5, maximum 1440."
+          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60 minutes; minimum 5, maximum 1440.",
+          "pause_at_night": "Skip polling SolarWeb while the sun is below the horizon to reduce unnecessary API calls."
         }
       }
     }

@@ -98,9 +98,7 @@ class SolarWebForecastApiClient:
             raise SolarWebApiError("No jwtToken in authentication response")
         return token
 
-    async def _async_fetch_window(
-        self, token: str, date_from: datetime, date_to: datetime
-    ) -> list[ForecastPoint]:
+    async def _async_fetch_window(self, token: str, date_from: datetime, date_to: datetime) -> list[ForecastPoint]:
         """Fetch a window of raw 15-minute forecast points."""
         headers = {**self._base_headers(), "Authorization": f"Bearer {token}"}
         url = (
@@ -148,17 +146,11 @@ class SolarWebForecastApiClient:
         for day_offset in range(3):
             day_start_local = start_today_local + timedelta(days=day_offset)
             day_end_local = day_start_local + timedelta(days=1) - timedelta(seconds=1)
-            windows.append(
-                (day_start_local.astimezone(UTC), day_end_local.astimezone(UTC))
-            )
+            windows.append((day_start_local.astimezone(UTC), day_end_local.astimezone(UTC)))
 
-        results = await asyncio.gather(
-            *(self._async_fetch_window(token, w_from, w_to) for w_from, w_to in windows)
-        )
+        results = await asyncio.gather(*(self._async_fetch_window(token, w_from, w_to) for w_from, w_to in windows))
         today_points, tomorrow_points, in_2_days_points = results
-        all_points = sorted(
-            (*today_points, *tomorrow_points, *in_2_days_points), key=lambda p: p.start
-        )
+        all_points = sorted((*today_points, *tomorrow_points, *in_2_days_points), key=lambda p: p.start)
 
         def _kwh(points: list[ForecastPoint]) -> float | None:
             if not points:

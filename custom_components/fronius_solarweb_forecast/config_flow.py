@@ -7,12 +7,7 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import (
-    ConfigEntry,
-    ConfigFlow,
-    ConfigFlowResult,
-    OptionsFlow,
-)
+from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 
@@ -41,15 +36,11 @@ STEP_USER_DATA_SCHEMA = vol.Schema(
         vol.Required(CONF_PV_ID): str,
         vol.Required(CONF_ACCESS_KEY_ID): str,
         vol.Required(CONF_ACCESS_KEY_VALUE): str,
-        vol.Required(
-            CONF_UPDATE_INTERVAL, default=DEFAULT_UPDATE_INTERVAL
-        ): vol.All(
+        vol.Required(CONF_UPDATE_INTERVAL, default=DEFAULT_UPDATE_INTERVAL): vol.All(
             vol.Coerce(int),
             vol.Range(min=MIN_UPDATE_INTERVAL, max=MAX_UPDATE_INTERVAL),
         ),
-        vol.Required(
-            CONF_PAUSE_AT_NIGHT, default=DEFAULT_PAUSE_AT_NIGHT
-        ): bool,
+        vol.Required(CONF_PAUSE_AT_NIGHT, default=DEFAULT_PAUSE_AT_NIGHT): bool,
     }
 )
 
@@ -79,9 +70,7 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
     MINOR_VERSION = 1
 
-    async def async_step_user(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Handle the initial setup step."""
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -98,9 +87,7 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(user_input[CONF_PV_ID])
                 self._abort_if_unique_id_configured()
                 interval = user_input.pop(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
-                pause_at_night = user_input.pop(
-                    CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
-                )
+                pause_at_night = user_input.pop(CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT)
                 return self.async_create_entry(
                     title=title,
                     data=user_input,
@@ -116,9 +103,7 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
             errors=errors,
         )
 
-    async def async_step_reconfigure(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
+    async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Re-enter credentials and poll interval for an existing entry."""
         entry = self._get_reconfigure_entry()
         errors: dict[str, str] = {}
@@ -137,9 +122,7 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(user_input[CONF_PV_ID])
                 self._abort_if_unique_id_mismatch(reason="another_pv_system")
                 interval = user_input.pop(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
-                pause_at_night = user_input.pop(
-                    CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
-                )
+                pause_at_night = user_input.pop(CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT)
                 return self.async_update_reload_and_abort(
                     entry,
                     data=user_input,
@@ -156,18 +139,12 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
             CONF_PV_ID: entry.data.get(CONF_PV_ID),
             CONF_ACCESS_KEY_ID: entry.data.get(CONF_ACCESS_KEY_ID),
             CONF_ACCESS_KEY_VALUE: entry.data.get(CONF_ACCESS_KEY_VALUE),
-            CONF_UPDATE_INTERVAL: entry.options.get(
-                CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL
-            ),
-            CONF_PAUSE_AT_NIGHT: entry.options.get(
-                CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
-            ),
+            CONF_UPDATE_INTERVAL: entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL),
+            CONF_PAUSE_AT_NIGHT: entry.options.get(CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT),
         }
         return self.async_show_form(
             step_id="reconfigure",
-            data_schema=self.add_suggested_values_to_schema(
-                STEP_USER_DATA_SCHEMA, suggested
-            ),
+            data_schema=self.add_suggested_values_to_schema(STEP_USER_DATA_SCHEMA, suggested),
             errors=errors,
         )
 
@@ -181,24 +158,16 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
 class FroniusSolarWebForecastOptionsFlow(OptionsFlow):
     """Options flow — lets the user change the poll interval after initial setup."""
 
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Manage integration options."""
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
 
-        current_interval = self.config_entry.options.get(
-            CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL
-        )
-        current_pause = self.config_entry.options.get(
-            CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
-        )
+        current_interval = self.config_entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
+        current_pause = self.config_entry.options.get(CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT)
         schema = vol.Schema(
             {
-                vol.Required(
-                    CONF_UPDATE_INTERVAL, default=current_interval
-                ): vol.All(
+                vol.Required(CONF_UPDATE_INTERVAL, default=current_interval): vol.All(
                     vol.Coerce(int),
                     vol.Range(min=MIN_UPDATE_INTERVAL, max=MAX_UPDATE_INTERVAL),
                 ),
