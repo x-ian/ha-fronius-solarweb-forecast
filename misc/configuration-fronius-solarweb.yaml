@@ -1,0 +1,36 @@
+template:
+  # - trigger:
+  #     - trigger: time_pattern
+  #       hours: "23"
+  #       minutes: "40"
+  # - sensor:
+  #     - name: "Fronius energy production - today"
+  #       unique_id: "cadd763a-ffe4-4047-af6d-e160b39eec67"
+  #       state: '{{ (states("sensor.solarnet_total_energy_photovoltaics_daily") | float ) }}'
+  #       unit_of_measurement: "kWh"
+  #       device_class: "energy"
+
+  - sensor:
+      - name: "Fronius Solarweb Forecast - today"
+        unique_id: "7a0a9b84-314d-41b2-acc2-607f83ee0e9b"
+        state: "{{ -1 }}"
+        unit_of_measurement: "kWh"
+        device_class: "energy"
+  - sensor:
+      - name: "Fronius Solarweb Forecast - today remaining"
+        unique_id: "e68869f5-6c4a-4063-b23c-e0b141fd8e2d"
+        state: "{{ -1 }}"
+        unit_of_measurement: "kWh"
+        device_class: "energy"
+  - sensor:
+      - name: Fronius Solarweb Forecast - tomorrow
+        unique_id: 5240f216-d2ee-4848-b078-d38e0a451ef2
+        state: "{{ -1 }}"
+        unit_of_measurement: kWh
+        device_class: energy
+  - sensor:
+      - name: "Fronius Solarweb Forecast - in 2 days"
+        unique_id: "3b9fea1a-517c-405d-a6e8-11939003a584"
+        state: "{{ -1 }}"
+        unit_of_measurement: "kWh"
+        device_class: "energy"
