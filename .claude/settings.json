@@ -25,7 +25,9 @@
       "Bash(git commit -m ' *)",
       "Bash(git branch *)",
       "Bash(git remote *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(git -C /workspaces/ha-fronius-solarweb-forecast status --short custom_components/)",
+      "Bash(git -C /workspaces/ha-fronius-solarweb-forecast ls-files --others --exclude-standard custom_components/)"
     ]
   }
 }

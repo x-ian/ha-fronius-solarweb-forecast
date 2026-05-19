@@ -22,8 +22,10 @@ from .const import (
     CONF_ACCESS_KEY_VALUE,
     CONF_MAIL,
     CONF_PASSWORD,
+    CONF_PAUSE_AT_NIGHT,
     CONF_PV_ID,
     CONF_UPDATE_INTERVAL,
+    DEFAULT_PAUSE_AT_NIGHT,
     DEFAULT_UPDATE_INTERVAL,
     DOMAIN,
     MAX_UPDATE_INTERVAL,
@@ -45,6 +47,9 @@ STEP_USER_DATA_SCHEMA = vol.Schema(
             vol.Coerce(int),
             vol.Range(min=MIN_UPDATE_INTERVAL, max=MAX_UPDATE_INTERVAL),
         ),
+        vol.Required(
+            CONF_PAUSE_AT_NIGHT, default=DEFAULT_PAUSE_AT_NIGHT
+        ): bool,
     }
 )
 
@@ -93,10 +98,16 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(user_input[CONF_PV_ID])
                 self._abort_if_unique_id_configured()
                 interval = user_input.pop(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
+                pause_at_night = user_input.pop(
+                    CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
+                )
                 return self.async_create_entry(
                     title=title,
                     data=user_input,
-                    options={CONF_UPDATE_INTERVAL: interval},
+                    options={
+                        CONF_UPDATE_INTERVAL: interval,
+                        CONF_PAUSE_AT_NIGHT: pause_at_night,
+                    },
                 )
 
         return self.async_show_form(
@@ -126,10 +137,17 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(user_input[CONF_PV_ID])
                 self._abort_if_unique_id_mismatch(reason="another_pv_system")
                 interval = user_input.pop(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
+                pause_at_night = user_input.pop(
+                    CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
+                )
                 return self.async_update_reload_and_abort(
                     entry,
                     data=user_input,
-                    options={**entry.options, CONF_UPDATE_INTERVAL: interval},
+                    options={
+                        **entry.options,
+                        CONF_UPDATE_INTERVAL: interval,
+                        CONF_PAUSE_AT_NIGHT: pause_at_night,
+                    },
                 )
 
         suggested = {
@@ -140,6 +158,9 @@ class FroniusSolarWebForecastConfigFlow(ConfigFlow, domain=DOMAIN):
             CONF_ACCESS_KEY_VALUE: entry.data.get(CONF_ACCESS_KEY_VALUE),
             CONF_UPDATE_INTERVAL: entry.options.get(
                 CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL
+            ),
+            CONF_PAUSE_AT_NIGHT: entry.options.get(
+                CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
             ),
         }
         return self.async_show_form(
@@ -167,15 +188,21 @@ class FroniusSolarWebForecastOptionsFlow(OptionsFlow):
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
 
-        current = self.config_entry.options.get(
+        current_interval = self.config_entry.options.get(
             CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL
+        )
+        current_pause = self.config_entry.options.get(
+            CONF_PAUSE_AT_NIGHT, DEFAULT_PAUSE_AT_NIGHT
         )
         schema = vol.Schema(
             {
-                vol.Required(CONF_UPDATE_INTERVAL, default=current): vol.All(
+                vol.Required(
+                    CONF_UPDATE_INTERVAL, default=current_interval
+                ): vol.All(
                     vol.Coerce(int),
                     vol.Range(min=MIN_UPDATE_INTERVAL, max=MAX_UPDATE_INTERVAL),
                 ),
+                vol.Required(CONF_PAUSE_AT_NIGHT, default=current_pause): bool,
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)
