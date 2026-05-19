@@ -46,7 +46,7 @@ Fronius SolarWeb provides a REST API that returns 15-minute interval energy fore
 
 ## Installation
 
-### Via HACS (Recommended) - NOT YET
+### Via HACS (Recommended)
 
 1. In HACS → Integrations → three-dot menu → **Custom repositories**
 2. Add this repository URL and set category to **Integration**
