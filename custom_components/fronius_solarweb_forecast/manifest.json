@@ -1,0 +1,14 @@
+{
+  "domain": "fronius_solarweb_forecast",
+  "name": "Fronius SolarWeb Forecast",
+  "after_dependencies": ["recorder"],
+  "codeowners": ["@x-ian"],
+  "config_flow": true,
+  "documentation": "https://github.com/x-ian/ha-fronius-solarweb-forecast",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "quality_scale": "bronze",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

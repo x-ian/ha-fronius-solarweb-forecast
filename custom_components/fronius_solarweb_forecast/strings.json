@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Fronius SolarWeb",
+        "description": "Enter your Fronius SolarWeb account credentials and API keys.",
+        "data": {
+          "mail": "Email address",
+          "password": "Password",
+          "solarweb_pv_id": "PV System ID",
+          "access_key_id": "Access Key ID",
+          "access_key_value": "Access Key Value",
+          "update_interval_minutes": "Poll interval (minutes)"
+        },
+        "data_description": {
+          "mail": "Your Fronius SolarWeb account email",
+          "password": "Your Fronius SolarWeb account password",
+          "solarweb_pv_id": "The PV system ID from the SolarWeb portal URL",
+          "access_key_id": "API access key ID from the SolarWeb developer portal",
+          "access_key_value": "API access key value from the SolarWeb developer portal",
+          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60, range 5–1440. Changeable later via Configure."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Fronius SolarWeb",
+        "description": "Update credentials, API keys, or poll interval. The PV System ID must remain the same.",
+        "data": {
+          "mail": "Email address",
+          "password": "Password",
+          "solarweb_pv_id": "PV System ID",
+          "access_key_id": "Access Key ID",
+          "access_key_value": "Access Key Value",
+          "update_interval_minutes": "Poll interval (minutes)"
+        },
+        "data_description": {
+          "mail": "Your Fronius SolarWeb account email",
+          "password": "Your Fronius SolarWeb account password",
+          "solarweb_pv_id": "The PV system ID — must match the existing entry",
+          "access_key_id": "API access key ID from the SolarWeb developer portal",
+          "access_key_value": "API access key value from the SolarWeb developer portal",
+          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60, range 5–1440."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "another_pv_system": "The PV System ID cannot be changed during reconfigure. Remove and re-add the integration to use a different PV system.",
+      "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Fronius SolarWeb Forecast options",
+        "data": {
+          "update_interval_minutes": "Poll interval (minutes)"
+        },
+        "data_description": {
+          "update_interval_minutes": "How often to fetch the forecast from SolarWeb. Default 60 minutes; minimum 5, maximum 1440."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Today"
+      },
+      "today_remaining": {
+        "name": "Today remaining"
+      },
+      "tomorrow": {
+        "name": "Tomorrow"
+      },
+      "in_2_days": {
+        "name": "Day after tomorrow"
+      },
+      "power_forecast": {
+        "name": "Power forecast"
+      },
+      "energy_forecast": {
+        "name": "Energy forecast"
+      }
+    }
+  }
+}
